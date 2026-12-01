@@ -516,7 +516,7 @@
     if (window.daum && daum.roughmap && C.kakaoRoughmap && km && !km.querySelector('iframe, .wrap_map')) {
       try {
         var w = Math.max(300, Math.round(km.clientWidth || 640));
-        new daum.roughmap.Lander({ timestamp: C.kakaoRoughmap.timestamp, key: C.kakaoRoughmap.key, mapWidth: String(w), mapHeight: w < 600 ? '320' : '420' }).render();
+        new daum.roughmap.Lander({ timestamp: C.kakaoRoughmap.timestamp, key: C.kakaoRoughmap.key, mapWidth: String(w), mapHeight: w < 600 ? '320' : '460' }).render();
       } catch (e) {}
     }
   }
