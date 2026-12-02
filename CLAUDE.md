@@ -27,7 +27,8 @@ Claude Code / Claude 프로젝트가 이 저장소에서 작업할 때 지키는
 ## 기술 메모
 - 빌드 도구 없음. 순수 HTML/CSS/JS. `python -m http.server 8080`으로 미리보기.
 - 지도: `config.naverMapClientId`가 있으면 네이버 지도(NCP Maps, `ncpKeyId`), 인증 실패 시 카카오맵 약도로 자동 대체.
-  NCP 콘솔의 Web 서비스 URL에 `https://sooyoungd.github.io`(+ 테스트용 `http://localhost:8080`)가 등록돼 있어야 한다.
+  NCP 콘솔의 Web 서비스 URL에 `https://soodobae.com`(+ 예전 주소 `https://sooyoungd.github.io`, 테스트용 `http://localhost:8080`)이 등록돼 있어야 한다.
+- 도메인: `soodobae.com` (가비아, 2026-12-02 구매, 만료 2027-12-02). 저장소 루트의 `CNAME` 파일을 지우면 연결이 끊긴다.
 - 견적 폼은 서버가 없다. `formEndpoint`가 비어 있으면 카카오톡/톡톡/문자로 내용을 넘기고,
   값이 있으면 그 주소로 JSON POST(Formspree 호환).
 - Claude의 브라우저 도구는 naver.com 도메인 접근이 막혀 있다. 네이버 화면 작업은 사장님이 직접 하고,

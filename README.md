@@ -1,7 +1,7 @@
 # 수 도배장판전문매장 — 홈페이지 & 마케팅 프로젝트
 
 경기도 이천시 증신로 137 1층 · 031-631-9477
-홈페이지: **https://sooyoungd.github.io** (GitHub Pages, 조직 `SOOYOUNGD`)
+홈페이지: **https://soodobae.com** (GitHub Pages, 조직 `SOOYOUNGD`, 예전 주소 sooyoungd.github.io는 자동 이동)
 
 이 저장소 하나로 **홈페이지**, **네이버 플레이스**, **네이버 파워링크 광고** 작업을 함께 관리합니다.
 Claude Code와 Claude 프로젝트(claude.ai)가 이 문서들을 읽고 같은 기준으로 작업합니다.
@@ -54,5 +54,5 @@ CLAUDE.md             Claude가 작업할 때 지키는 규칙
 
 ## 🚀 배포
 
-`main` 브랜치에 올리면 1~2분 뒤 https://sooyoungd.github.io 에 자동 반영됩니다.
+`main` 브랜치에 올리면 1~2분 뒤 https://soodobae.com 에 자동 반영됩니다.
 로컬에서 미리보기: `python -m http.server 8080` → http://localhost:8080
