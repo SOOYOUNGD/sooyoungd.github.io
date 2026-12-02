@@ -68,6 +68,22 @@ window.SITE_CONFIG = {
    * 확인되면 예: ["LX Z:IN", "한화 바닥재"] */
   brands: [],
 
+  /* ---------- 샘플북 미리보기 (책처럼 넘겨보기, '자재 가이드' 아래) ----------
+   * 비어 있으면 홈페이지에서 자동으로 숨김.
+   * ⚠️ 브랜드 카탈로그 이미지는 브랜드(대리점 담당자) 허락을 받은 것만 넣는다.
+   *    허락이 없으면 pages 없이 catalogUrl(공식 전자 카탈로그 주소)만 넣으면 표지 + 링크로 보임.
+   *    사장님이 직접 스캔·촬영한 실물 샘플 사진은 그대로 써도 됨.
+   * 예)
+   * { brand: "LX Z:IN", title: "실크 벽지", type: "Wallpaper",
+   *   pages: ["assets/img/samplebooks/lx-silk/01.jpg",
+   *           { src: "assets/img/samplebooks/lx-silk/02.jpg", caption: "화이트 계열" }],
+   *   cover: "",                 // 표지 사진 (없으면 자동으로 만든 표지)
+   *   catalogUrl: "https://...", // 공식 전자 카탈로그 (선택)
+   *   source: "LX Z:IN 제공",    // 자료 출처 표시 (브랜드 자료일 때)
+   *   ratio: 0.75 }              // 한 쪽의 가로/세로 비율 (기본 3:4 세로)
+   */
+  sampleBooks: [],
+
   /* ---------- 시공 사례 ----------
    * 사진을 assets/img/portfolio/ 폴더에 넣고 아래 형식으로 추가하세요.
    * category: "도배" | "장판" | "도배+장판" | "부분시공"

@@ -280,6 +280,22 @@
             <p class="guide__note">두꺼울수록 쿠션감·단열·소음 차단이 좋아지고 비용도 올라갑니다. 매장에서 직접 밟아보고 비교해 보세요.</p>
           </div>
         </div>
+
+        <!-- 샘플북 미리보기: config.js의 sampleBooks에 자료가 있을 때만 보임 -->
+        <div class="books" id="books" hidden>
+          <div class="books__head">
+            <h3 class="guide__title">매장 샘플북 미리보기</h3>
+            <p class="books__desc">책장을 넘기듯 둘러보세요. 모서리를 끌거나 화살표를 누르면 넘어갑니다. 실물은 매장에서 직접 만져보고 고르실 수 있어요.</p>
+          </div>
+          <div class="books__tabs" id="bookTabs" role="tablist" aria-label="샘플북 선택"></div>
+          <div class="books__stage" id="bookStage"></div>
+          <div class="books__ctrl">
+            <button type="button" class="books__btn books__btn--prev" id="bookPrev" aria-label="이전 장"><svg class="ico"><use href="#i-arrow"/></svg></button>
+            <span class="books__count" id="bookCount" aria-live="polite"></span>
+            <button type="button" class="books__btn" id="bookNext" aria-label="다음 장"><svg class="ico"><use href="#i-arrow"/></svg></button>
+          </div>
+          <p class="books__note" id="bookNote"></p>
+        </div>
       </div>
     </section>
 

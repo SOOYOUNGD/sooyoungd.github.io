@@ -178,6 +178,146 @@
   fillList('#brandsList', C.brands);
   fillList('#areaList', C.serviceArea);
 
+  /* ---------- 3-1. 샘플북 미리보기 (책처럼 넘겨보기) ----------
+   * 책 넘김 효과: page-flip 2.0.7 (MIT) — 샘플북이 있을 때만, 화면에 가까워지면 불러옴.
+   * 불러오기에 실패하면 옆으로 넘겨보는 목록으로 대신 보여줌. */
+  var PF_SRC = 'https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js';
+  var PF_SRI = 'sha384-cyIiCZ+fqkDRUItBWrieJOpBC8HFlPyZIqOA/Bd7TU5ypCjLgHm1ty8jJMw/UkaH';
+  var pfLoading = null;
+  function loadPageFlip() {
+    if (window.St && window.St.PageFlip) return Promise.resolve(true);
+    if (!pfLoading) pfLoading = new Promise(function (resolve) {
+      var s = document.createElement('script');
+      s.src = PF_SRC; s.integrity = PF_SRI; s.crossOrigin = 'anonymous'; s.async = true;
+      s.onload = function () { resolve(!!(window.St && window.St.PageFlip)); };
+      s.onerror = function () { resolve(false); };
+      document.head.appendChild(s);
+    });
+    return pfLoading;
+  }
+
+  function initBooks(list) {
+    var box = $('#books');
+    if (!box || box.getAttribute('data-ready')) return;
+    var books = (Array.isArray(list) ? list : []).filter(function (b) {
+      return b && ((b.pages && b.pages.length) || b.catalogUrl);
+    });
+    if (!books.length) { box.hidden = true; return; }
+    box.setAttribute('data-ready', '1');
+    box.hidden = false;
+
+    var tabs = $('#bookTabs'), stage = $('#bookStage'), count = $('#bookCount'), note = $('#bookNote'),
+        prev = $('#bookPrev'), next = $('#bookNext'), ctrl = box.querySelector('.books__ctrl');
+    var flip = null, cur = -1;
+
+    tabs.innerHTML = books.map(function (b, i) {
+      return '<button type="button" role="tab" class="books__tab" data-i="' + i + '">' +
+        esc(b.brand || '샘플북') + (b.title ? ' <span>' + esc(b.title) + '</span>' : '') + '</button>';
+    }).join('');
+    tabs.hidden = books.length < 2;
+
+    function name(b) { return [b.brand, b.title].filter(Boolean).join(' '); }
+    function cover(b) {
+      if (b.cover) return '<div class="bk-page bk-page--hard" data-density="hard"><img src="' + esc(b.cover) + '" alt="' + esc(name(b)) + ' 샘플북 표지"></div>';
+      return '<div class="bk-page bk-page--hard bk-cover" data-density="hard"><div class="bk-cover__in">' +
+        '<p class="bk-cover__type">' + esc(b.type || 'Sample Book') + '</p>' +
+        '<p class="bk-cover__brand">' + esc(b.brand || '') + '</p>' +
+        (b.title ? '<p class="bk-cover__title">' + esc(b.title) + '</p>' : '') +
+        '<p class="bk-cover__by">수 도배장판 샘플북</p></div></div>';
+    }
+    function backCover() {
+      return '<div class="bk-page bk-page--hard bk-cover bk-cover--back" data-density="hard"><div class="bk-cover__in">' +
+        '<p class="bk-cover__title">실물 샘플은 매장에서<br>직접 보고 고르세요</p>' +
+        '<p class="bk-cover__by">이천 증신로 137 · 수 도배장판</p></div></div>';
+    }
+    function page(p, n, b) {
+      p = typeof p === 'string' ? { src: p } : (p || {});
+      return '<div class="bk-page"><img src="' + esc(p.src) + '" alt="' + esc(name(b) + ' 샘플 ' + n + '쪽' + (p.caption ? ' · ' + p.caption : '')) + '" loading="lazy" draggable="false">' +
+        (p.caption ? '<span class="bk-page__cap">' + esc(p.caption) + '</span>' : '') + '</div>';
+    }
+    function updateCount() {
+      if (!flip) return;
+      var total = flip.getPageCount(), i = flip.getCurrentPageIndex();
+      var last = flip.getOrientation() === 'landscape' && i > 0 ? Math.min(i + 1, total - 1) : i;
+      count.textContent = (last > i ? (i + 1) + '–' + (last + 1) : (i + 1)) + ' / ' + total + '쪽';
+      prev.disabled = i <= 0;
+      next.disabled = last >= total - 1;
+    }
+    function show(i) {
+      if (i === cur) return;
+      cur = i;
+      var b = books[i];
+      [].forEach.call(tabs.children, function (t, k) {
+        t.classList.toggle('is-active', k === i);
+        t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+      });
+      if (flip) { try { flip.destroy(); } catch (e) {} flip = null; }
+      stage.innerHTML = '';
+      note.innerHTML = (b.source ? '<span>자료 제공 · ' + esc(b.source) + '</span>' : '') +
+        (b.catalogUrl ? '<a class="books__link" href="' + esc(b.catalogUrl) + '" target="_blank" rel="noopener">' +
+          esc(b.brand || '') + ' 공식 전자 카탈로그 전체 보기 ↗</a>' : '');
+      note.hidden = !note.innerHTML;
+
+      if (!b.pages || !b.pages.length) {            // 페이지 자료 없이 공식 카탈로그 링크만
+        stage.innerHTML = '<div class="bk-single">' + cover(b) + '</div>';
+        ctrl.hidden = true;
+        return;
+      }
+      ctrl.hidden = false;
+      count.textContent = '';
+      loadPageFlip().then(function (ok) {
+        if (cur !== i) return;
+        var inner = cover(b) + b.pages.map(function (p, n) { return page(p, n + 1, b); }).join('') + backCover();
+        if (!ok) {                                   // 라이브러리 실패 → 옆으로 넘겨보는 목록
+          stage.innerHTML = '<div class="bk-plain">' + inner + '</div>';
+          ctrl.hidden = true;
+          return;
+        }
+        var el = document.createElement('div');
+        el.className = 'bk';
+        el.innerHTML = inner;
+        stage.appendChild(el);
+        // 한 쪽 크기: 화면 높이의 60% 안에서 (책 전체와 화살표가 한 화면에 보이게)
+        var r = b.ratio || 0.75;
+        var maxH = Math.max(280, Math.min(560, Math.round(window.innerHeight * 0.6)));
+        var maxW = Math.round(maxH * r);
+        flip = new window.St.PageFlip(el, {
+          width: maxW, height: maxH, size: 'stretch',
+          minWidth: 180, maxWidth: maxW, minHeight: Math.round(180 / r), maxHeight: maxH,
+          showCover: true, usePortrait: true, maxShadowOpacity: 0.35, flippingTime: 800, mobileScrollSupport: false
+        });
+        // 넘기는 순간 빈 쪽이 보이지 않게, 지금 쪽부터 6쪽 앞까지 미리 불러옴
+        var imgs = el.querySelectorAll('.bk-page img');
+        function preload(from) {
+          for (var k = Math.max(0, from); k < Math.min(imgs.length, from + 6); k++) imgs[k].loading = 'eager';
+        }
+        preload(0);
+        flip.on('init', updateCount);
+        flip.on('flip', function (e) { preload(e.data); updateCount(); });
+        flip.on('changeOrientation', updateCount);
+        flip.loadFromHTML(el.querySelectorAll('.bk-page'));
+        updateCount();
+      });
+    }
+
+    tabs.addEventListener('click', function (e) {
+      var t = e.target.closest('.books__tab');
+      if (t) show(+t.getAttribute('data-i'));
+    });
+    prev.addEventListener('click', function () { if (flip) flip.flipPrev(); });
+    next.addEventListener('click', function () { if (flip) flip.flipNext(); });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { io.disconnect(); show(0); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(box);
+    } else show(0);
+  }
+  initBooks(C.sampleBooks);
+  window.SOO = window.SOO || {};
+  window.SOO.initBooks = initBooks;   // 미리보기 확인용
+
   /* ---------- 4. 시공 사례 ---------- */
   var grid = $('#worksGrid');
   var items = Array.isArray(C.portfolio) ? C.portfolio : [];

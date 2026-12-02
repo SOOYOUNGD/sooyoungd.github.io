@@ -19,6 +19,8 @@ Claude Code / Claude 프로젝트가 이 저장소에서 작업할 때 지키는
 ## 자주 하는 작업
 - 연락처·카카오톡·톡톡·영업시간 변경 → `assets/js/config.js`
 - 시공 사례 추가 → 사진을 `assets/img/portfolio/`에 넣고 `config.js`의 `portfolio`에 항목 추가
+- 샘플북(책 넘김) 추가 → 이미지를 `assets/img/samplebooks/`에 넣고 `config.js`의 `sampleBooks`에 추가.
+  브랜드 카탈로그는 **브랜드 허락받은 자료만**. 허락이 없으면 `catalogUrl`(공식 전자 카탈로그 링크)만 넣는다.
 - 네이버 플레이스 글·소식 작성 → `docs/02_네이버_플레이스_원고.md`의 톤과 템플릿을 따른다
 - 파워링크 문구·키워드 → `docs/03_네이버_검색광고_파워링크.md`
 
