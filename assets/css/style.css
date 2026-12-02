@@ -82,6 +82,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .section { padding: 112px 0; }
 .section--alt { background: var(--bg-alt); }
+/* 중간 구역이 숨겨져 베이지 구역끼리 붙으면 얇은 구분선 */
+.section--alt + .section[hidden] + .section--alt { border-top: 1px solid var(--line-strong); }
 
 /* ---------- 버튼 ---------- */
 .btn {

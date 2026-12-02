@@ -271,6 +271,9 @@
       rCta.hidden = false;
       rBlock.hidden = false;
     }
+    // 후기도 브랜드도 없으면 빈 칸이 남지 않게 구역 전체를 숨김
+    var rSec = $('#reviews'), bBox = $('.brands');
+    if (rSec && rBlock.hidden && (!bBox || bBox.hidden)) rSec.hidden = true;
   }
 
   /* ---------- 6. 헤더 · 메뉴 ---------- */
