@@ -24,7 +24,7 @@ window.SITE_CONFIG = {
 
   /* ---------- 부재중 상담 창구 (비워두면 버튼이 숨겨짐) ---------- */
   kakaoChannelUrl: "",   // 카카오톡 채널 1:1 채팅 주소. 예: "http://pf.kakao.com/_xabcd/chat"
-  naverTalkUrl: "",      // 네이버 톡톡 주소. 예: "https://talk.naver.com/ct/w4abcd"
+  naverTalkUrl: "https://talk.naver.com/ct/w1bl34m", // 네이버 톡톡 주소 (2026-12-07 연결)
   naverPlaceUrl: "",     // 네이버 플레이스 주소. 예: "https://naver.me/xxxxxx"
   naverBlogUrl: "",      // 네이버 블로그 (선택)
   instagramUrl: "",      // 인스타그램 (선택)
@@ -54,7 +54,7 @@ window.SITE_CONFIG = {
     5: ["09:00", "20:00"],
     6: ["09:00", "20:00"]
   },
-  hoursNote: "일요일은 쉬고, 공휴일은 평소처럼 영업합니다. 쉬는 날 남기신 문의는 다음 영업일에 먼저 연락드려요. 시공 중에는 전화를 못 받을 수 있어요 — 카카오톡이나 문자로 남겨주시면 바로 연락드립니다.",
+  hoursNote: "일요일은 쉬고, 공휴일은 평소처럼 영업합니다. 쉬는 날 남기신 문의는 다음 영업일에 먼저 연락드려요. 시공 중에는 전화를 못 받을 수 있어요 — 네이버 톡톡이나 견적 문의서로 남겨주시면 바로 연락드립니다.",
 
   /* ---------- 시공 가능 지역 ---------- */
   serviceArea: [

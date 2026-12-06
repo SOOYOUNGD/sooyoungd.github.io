@@ -87,6 +87,8 @@
   $$('[data-link-wrap]').forEach(function (el) {
     el.hidden = !LINKS[el.getAttribute('data-link-wrap')];
   });
+  // 첫 화면 상담 버튼은 하나만: 카카오톡이 있으면 톡톡 버튼은 숨김
+  if (LINKS.kakao) $$('[data-hero-talk]').forEach(function (el) { el.hidden = true; });
   $$('[data-text]').forEach(function (el) {
     var v = C[el.getAttribute('data-text')];
     if (v) el.textContent = v;
